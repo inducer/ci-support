@@ -22,7 +22,8 @@ RUN apt-get -y -o APT::Install-Suggests=0 install \
   rsync \
   libgl1 \
   cargo \
-  golang
+  golang \
+  npm
 
 RUN useradd -G sudo -m runner
 RUN apt-get clean
