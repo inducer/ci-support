@@ -236,7 +236,7 @@ print_status_message()
 
 cipip()
 {
-  with_output_group "pip $*" "$PY_EXE" -m pip "$@"
+  with_output_group "uv pip $*" "$PY_EXE" -m uv pip "$@"
 }
 
 
@@ -264,7 +264,7 @@ create_and_set_up_virtualenv_inner()
   esac
 
 
-  cipip install --upgrade pip
+  "$PY_EXE" -m pip install --upgrade pip uv
   cipip install setuptools wheel toml
 }
 
@@ -308,7 +308,7 @@ pip_install_project()
 
 pip_install_project_inner()
 {
-  with_echo pip install hatchling
+  with_echo "$PY_EXE" -m uv pip install hatchling
 
   handle_extra_install
 
@@ -323,10 +323,10 @@ pip_install_project_inner()
     if grep -q "^numpy" "$REQUIREMENTS_TXT"; then
       echo "Installing numpy first to avoid numpy#20709."
       grep -e "^numpy" "$REQUIREMENTS_TXT" > ci-support-numpy-req.txt
-      with_echo pip install -r ci-support-numpy-req.txt
+      with_echo "$PY_EXE" -m uv pip install -r ci-support-numpy-req.txt
     fi
 
-    with_echo pip install -r "$REQUIREMENTS_TXT"
+    with_echo "$PY_EXE" -m uv pip install -r "$REQUIREMENTS_TXT"
   fi
 
   if [[ "$CONDA_PREFIX" != "" ]]; then
@@ -462,7 +462,7 @@ EOF
 
   # '|| true' to avoid failing if pip is already installed.
   # (need observed with boxtree 2023-03-03 -AK)
-  with_echo conda install --quiet --yes pip || true
+  with_echo conda install --quiet --yes pip python-uv || true
   with_echo conda list
 
   # Placeholder until github.com/conda-forge/qt-feedstock/issues/208 is fixed
@@ -1090,7 +1090,7 @@ function test_downstream()
   # Downstream CI for pytools must override pytools that's installed via conda
   # (because it comes in as a dependency of, e.g., pyopencl). Try harder to
   # get rid of it.
-  cipip uninstall -y "$(get_proj_name)"
+  cipip uninstall "$(get_proj_name)"
 
   pip_install_project
 
