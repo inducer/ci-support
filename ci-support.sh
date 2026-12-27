@@ -308,7 +308,7 @@ pip_install_project()
 
 pip_install_project_inner()
 {
-  with_echo "$PY_EXE" -m uv pip install hatchling
+  cipip install hatchling
 
   handle_extra_install
 
@@ -323,10 +323,10 @@ pip_install_project_inner()
     if grep -q "^numpy" "$REQUIREMENTS_TXT"; then
       echo "Installing numpy first to avoid numpy#20709."
       grep -e "^numpy" "$REQUIREMENTS_TXT" > ci-support-numpy-req.txt
-      with_echo "$PY_EXE" -m uv pip install -r ci-support-numpy-req.txt
+      cipip install -r ci-support-numpy-req.txt
     fi
 
-    with_echo "$PY_EXE" -m uv pip install -r "$REQUIREMENTS_TXT"
+    cipip install -r "$REQUIREMENTS_TXT"
   fi
 
   if [[ "$CONDA_PREFIX" != "" ]]; then
