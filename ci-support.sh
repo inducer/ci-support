@@ -251,8 +251,7 @@ create_and_set_up_virtualenv_inner()
   ${PY_EXE} -m venv .env
   . .env/bin/activate
 
-  # https://github.com/pypa/pip/issues/5345#issuecomment-386443351
-  export XDG_CACHE_HOME=$HOME/.cache/$CI_RUNNER_ID
+  export UV_CACHE_DIR=$HOME/.cache/$CI_RUNNER_ID/uv
 
   RESOLVED_PY_EXE=$(which ${PY_EXE})
   case "$RESOLVED_PY_EXE" in
@@ -264,7 +263,7 @@ create_and_set_up_virtualenv_inner()
   esac
 
 
-  "$PY_EXE" -m pip install --upgrade pip uv
+  "$PY_EXE" -m pip install uv
   cipip install setuptools wheel toml
 }
 
@@ -303,7 +302,7 @@ handle_extra_install()
 
 pip_install_project()
 {
-  with_output_group "pip install project" pip_install_project_inner
+  with_output_group "uv pip install project" pip_install_project_inner
 }
 
 pip_install_project_inner()
@@ -457,8 +456,7 @@ EOF
   # https://gitlab.tiker.net/inducer/pytential/issues/112
   rm -f $CONDA_INSTALL_DIR/envs/testing/etc/OpenCL/vendors/apple.icd
 
-  # https://github.com/pypa/pip/issues/5345#issuecomment-386443351
-  export XDG_CACHE_HOME=$HOME/.cache/$CI_RUNNER_ID
+  export UV_CACHE_DIR=$HOME/.cache/$CI_RUNNER_ID/uv
 
   # '|| true' to avoid failing if pip is already installed.
   # (need observed with boxtree 2023-03-03 -AK)
